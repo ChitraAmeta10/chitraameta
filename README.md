@@ -6,7 +6,9 @@
 
 ### **Production LLM Backends · 5-Layer SQL Guardrails · RAG Pipelines · Polyglot Microservices**
 
-[![Live Portfolio](https://img.shields.io/badge/Live-Portfolio-00f0ff?style=for-the-badge&logo=vercel&logoColor=black)](https://personal-finance-ai-tracker.vercel.app)
+**🌐 Live Portfolio:** [https://chitraameta.vercel.app](https://chitraameta.vercel.app)
+
+[![Live Portfolio](https://img.shields.io/badge/Live-Portfolio-00f0ff?style=for-the-badge&logo=vercel&logoColor=black)](https://chitraameta.vercel.app)
 [![GitHub Repositories](https://img.shields.io/badge/GitHub-ChitraAmeta10-c084fc?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ChitraAmeta10)
 [![LinkedIn Network](https://img.shields.io/badge/LinkedIn-Connect-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/chitra-ameta)
 [![Email Contact](https://img.shields.io/badge/Email-Direct-10b981?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ametachitra10@gmail.com)
