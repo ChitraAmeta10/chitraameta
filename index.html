@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chitra Ameta — AI Backend Developer</title>
+  <meta name="description" content="Portfolio of Chitra Ameta — AI Backend Developer. Python, FastAPI, 5-layer SQL guardrails, RAG semantic pipelines, and 124+ automated pytests." />
+  <meta name="keywords" content="Chitra Ameta, AI Backend Developer, Python, FastAPI, LLM Integration, RAG, Text-to-SQL, React, TypeScript" />
+  <meta name="author" content="Chitra Ameta" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Chitra Ameta — AI Backend Developer" />
+  <meta property="og:description" content="Building resilient backend infrastructure, RAG pipelines, and intelligent LLM-powered product features." />
+
+  <!-- Google Fonts: Syne (Display), Inter (Body), DM Mono & Fira Code (Technical) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Three.js for Next-Gen WebGL Background -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- GSAP for Smooth Micro-Interactions -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       AWWWARDS-TIER 10/10 AI BACKEND DEVELOPER DESIGN SYSTEM (STREAMLINED)
+       High-Contrast Obsidian Dark · WebGL Waves · Interactive Node Graphs · Command Palette
+       ========================================================================== */
+    :root {
+      --bg-black: #030406;
+      --bg-surface: #090b10;
+      --bg-card: rgba(13, 16, 23, 0.85);
+      --bg-card-hover: rgba(20, 25, 36, 0.95);
+
+      --text-white: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.65);
+      --text-dim: rgba(255, 255, 255, 0.4);
+
+      --border-line: rgba(255, 255, 255, 0.12);
+      --border-line-subtle: rgba(255, 255, 255, 0.06);
+
+      --accent-cyan: #00f0ff;
+      --accent-purple: #c084fc;
+      --accent-green: #10b981;
+      --accent-pink: #f43f5e;
+      --accent-yellow: #fde047;
+
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+      --font-code: 'Fira Code', monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      font-family: var(--font-main);
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      min-height: 100vh;
+      line-height: 1.5;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--accent-cyan);
+      color: #000000;
+    }
+
+    /* WebGL Canvas Background Layer */
+    #webgl-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    /* Ambient Cursor Spotlight */
+    #ambient-spotlight {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, rgba(192, 132, 252, 0.04) 45%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+    }
+
+    /* Top Glowing Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+      z-index: 1000;
+      box-shadow: 0 0 14px var(--accent-cyan);
+    }
+
+    /* Custom Fluid Cursor */
+    .custom-cursor {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: #ffffff;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.08s ease;
+      mix-blend-mode: difference;
+    }
+    .custom-cursor-follower {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid rgba(0, 240, 255, 0.45);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
+    }
+    @media (hover: none) or (pointer: coarse) {
+      .custom-cursor, .custom-cursor-follower { display: none !important; }
+    }
+
+    /* Film Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.025'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Main Container */
+    .fuel-wrapper {
+      position: relative;
+      z-index: 10;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .fuel-wrapper {
+        padding: 0 1rem;
+      }
+    }
+
+    /* Header — Floating Glass Dock UX */
+    .fuel-header {
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+      background: rgba(8, 10, 15, 0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+      margin: 14px auto 0 auto;
+      padding: 0.55rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 240, 255, 0.06);
+    }
+
+    .fuel-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-white);
+      flex-shrink: 0;
+    }
+    .fuel-avatar-frame {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid rgba(0, 240, 255, 0.5);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .fuel-avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.4s ease;
+    }
+    .fuel-brand-group:hover .fuel-avatar-frame img {
+      transform: scale(1.12);
+    }
+    .fuel-brand-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .fuel-brand-role {
+      font-size: 0.7rem;
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .vibe-dot-inline {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 6px var(--accent-cyan);
+      display: inline-block;
+    }
+
+    .fuel-nav-list {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .fuel-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .fuel-nav-item:hover {
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .fuel-nav-num {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    @media (max-width: 860px) {
+      .fuel-nav-list { display: none; }
+    }
+
+    /* Header Action Group */
+    .header-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .cmdk-badge-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-sm);
+      padding: 0.35rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cmdk-badge-trigger:hover {
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+      background: rgba(0, 240, 255, 0.1);
+    }
+
+    /* MAGNETIC BUTTONS */
+    .magnetic-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.25rem;
+      border-radius: 9999px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      position: relative;
+    }
+    .fuel-cta-btn {
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #ffffff;
+    }
+    .fuel-cta-btn:hover {
+      background: #000000;
+      color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 0 22px rgba(255, 255, 255, 0.35);
+      transform: translateY(-2px);
+    }
+    .fuel-btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+      border: 1px solid var(--border-line);
+    }
+    .fuel-btn-outline:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.1);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* HIGH-ATTENTION JOB TITLE SPOTLIGHT BADGE */
+    .job-title-spotlight-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.45rem 1.1rem;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1.5px solid rgba(0, 240, 255, 0.45);
+      border-radius: 9999px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.25), inset 0 0 12px rgba(0, 240, 255, 0.1);
+      backdrop-filter: blur(10px);
+    }
+    .job-title-highlight {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .job-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 8px var(--accent-cyan);
+      animation: cyanPulse 1.8s infinite;
+    }
+    @keyframes cyanPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.4); }
+    }
+
+    /* HERO SECTION */
+    .fuel-hero-section {
+      padding: 4.5rem 0 3.5rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+      border-bottom: 1px solid var(--border-line);
+    }
+    @media (max-width: 960px) {
+      .fuel-hero-section {
+        grid-template-columns: 1fr;
+        padding: 3rem 0;
+        gap: 2.5rem;
+      }
+    }
+
+    .fuel-hero-title {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 40%, var(--accent-cyan) 80%, var(--accent-purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .fuel-hero-sub {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 2rem;
+      max-width: 580px;
+    }
+
+    .fuel-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Metrics Grid */
+    .fuel-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border-line);
+    }
+    @media (max-width: 640px) {
+      .fuel-metrics-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+    }
+    .fuel-metric-cell {
+      display: flex;
+      flex-direction: column;
+    }
+    .fuel-metric-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .fuel-metric-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-top: 0.4rem;
+      text-transform: uppercase;
+    }
+
+    /* 3D Tilt Portrait Card */
+    .tilt-wrapper {
+      perspective: 1000px;
+    }
+    .fuel-portrait-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+      transform-style: preserve-3d;
+    }
+    .fuel-portrait-card:hover {
+      border-color: rgba(0, 240, 255, 0.4);
+      box-shadow: 0 30px 60px rgba(0, 240, 255, 0.12);
+    }
+    .fuel-portrait-img-wrap {
+      width: 100%;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      background: #000;
+      position: relative;
+    }
+    .fuel-portrait-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fuel-portrait-card:hover .fuel-portrait-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    /* Floating Badge */
+    .floating-vibe-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.45rem 0.8rem;
+      background: rgba(5, 6, 8, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+      animation: floatBadge 3s ease-in-out infinite;
+    }
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .fuel-portrait-footer {
+      padding: 1rem 1.25rem;
+      background: #080a0e;
+      border-top: 1px solid var(--border-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .fuel-status-pulse {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: var(--accent-green);
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 8px var(--accent-green);
+      animation: cyanPulse 2s infinite;
+    }
+
+    /* SECTIONS */
+    .fuel-section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border-line);
+    }
+    .fuel-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .fuel-section-title {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .fuel-section-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    /* Section Tag Badge */
+    .fuel-tag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+    }
+    .fuel-tag-badge span.num {
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    /* SPOTLIGHT CARD & GLASS GLINT EFFECT */
+    .spotlight-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .spotlight-card:hover {
+      border-color: rgba(0, 240, 255, 0.4);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 240, 255, 0.08);
+      transform: translateY(-3px);
+    }
+    .glint-overlay {
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent 45%,
+        rgba(255, 255, 255, 0.06) 50%,
+        transparent 55%
+      );
+      transform: translateX(-100%);
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .spotlight-card:hover .glint-overlay {
+      transform: translateX(100%);
+    }
+
+    /* PROJECTS LIST */
+    .fuel-projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+    .fuel-project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fuel-project-card:hover {
+      border-color: rgba(0, 240, 255, 0.4);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 240, 255, 0.1);
+      transform: translateY(-4px);
+    }
+    .fuel-project-card.reverse {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+    .fuel-project-card.reverse .fuel-project-media {
+      order: 2;
+      border-left: 1px solid var(--border-line);
+      border-right: none;
+    }
+    .fuel-project-card.reverse .fuel-project-body {
+      order: 1;
+    }
+
+    @media (max-width: 960px) {
+      .fuel-project-card, .fuel-project-card.reverse {
+        grid-template-columns: 1fr;
+      }
+      .fuel-project-card.reverse .fuel-project-media {
+        order: 1;
+        border-left: none;
+      }
+      .fuel-project-card.reverse .fuel-project-body {
+        order: 2;
+      }
+    }
+
+    .fuel-project-media {
+      background: #050608;
+      border-right: 1px solid var(--border-line);
+      display: flex;
+      flex-direction: column;
+    }
+    .fuel-tab-strip {
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.65rem 0.85rem;
+      background: #0c0e14;
+      border-bottom: 1px solid var(--border-line);
+      overflow-x: auto;
+    }
+    .fuel-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .fuel-tab-btn.active {
+      color: #ffffff;
+      background: rgba(0, 240, 255, 0.12);
+      border-color: rgba(0, 240, 255, 0.35);
+    }
+
+    .fuel-img-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+    }
+    .fuel-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: opacity 0.25s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fuel-img-container:hover img {
+      transform: scale(1.04);
+    }
+
+    .fuel-project-body {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .fuel-project-index {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-cyan);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+    .fuel-project-heading {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+      line-height: 1.2;
+    }
+    .fuel-project-summary {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+    .fuel-feature-list {
+      list-style: none;
+      margin-bottom: 1.25rem;
+    }
+    .fuel-feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.86rem;
+      color: #e4e4e7;
+      margin-bottom: 0.5rem;
+      line-height: 1.5;
+    }
+    .fuel-feature-list li i {
+      color: var(--accent-cyan);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .fuel-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+    .fuel-tag-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-line);
+      color: #a1a1aa;
+      border-radius: var(--radius-sm);
+      padding: 0.25rem 0.6rem;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .fuel-tag-item:hover {
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+    }
+
+    .fuel-action-links {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    /* ARCHITECTURE & 5-LAYER SQL DEFENSE */
+    .arch-graph-box {
+      background: #07090e;
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    .arch-nodes-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      position: relative;
+      z-index: 2;
+    }
+    .arch-node-item {
+      background: #0d1017;
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    .arch-node-item.active {
+      border-color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.1);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    }
+    .arch-node-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 0.4rem;
+    }
+    .arch-node-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .fuel-process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .fuel-step-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .fuel-step-card.active {
+      border-color: var(--accent-cyan);
+      background: #141620;
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+    }
+    .fuel-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-cyan);
+      margin-bottom: 0.35rem;
+      font-weight: 700;
+    }
+    .fuel-step-name {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #ffffff;
+    }
+    .fuel-step-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .fuel-code-viewport {
+      background: #080a0e;
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      font-family: var(--font-code);
+      font-size: 0.84rem;
+      color: #93c5fd;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    /* LIVE BENCHMARK SANDBOX */
+    .benchmark-box {
+      background: #080a0e;
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      margin-top: 2rem;
+    }
+    .benchmark-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin: 1.25rem 0;
+      flex-wrap: wrap;
+    }
+    .bench-slider {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 9999px;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    .bench-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan);
+      cursor: pointer;
+    }
+    .benchmark-gauges {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    @media (max-width: 640px) {
+      .benchmark-gauges { grid-template-columns: 1fr; }
+    }
+    .bench-gauge-card {
+      background: #0d1016;
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .bench-gauge-val {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      margin: 0.35rem 0;
+    }
+
+    /* BENTO CAPABILITIES (WITH SENIOR CONCRETE TAGS) */
+    .fuel-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    @media (max-width: 860px) {
+      .fuel-bento-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 580px) {
+      .fuel-bento-grid { grid-template-columns: 1fr; }
+    }
+
+    .fuel-bento-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fuel-bento-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-cyan);
+      margin-bottom: 1.25rem;
+    }
+    .fuel-bento-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+    .fuel-bento-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 1.25rem;
+    }
+    .fuel-bento-stat {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      border-top: 1px solid var(--border-line);
+      padding-top: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      letter-spacing: 0.04em;
+    }
+
+    /* CENTERED EXECUTIVE CONTACT SECTION */
+    .fuel-contact-centered {
+      padding: 5rem 0 4rem;
+      max-width: 840px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .fuel-contact-big-title {
+      font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+    .fuel-contact-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 2rem;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .direct-email-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.4rem;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1.5px solid rgba(0, 240, 255, 0.4);
+      border-radius: var(--radius-full);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.2);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .direct-email-pill:hover {
+      background: rgba(0, 240, 255, 0.18);
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+      box-shadow: 0 0 35px rgba(0, 240, 255, 0.35);
+    }
+
+    .contact-form-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 2.5rem;
+      text-align: left;
+      position: relative;
+    }
+    @media (max-width: 640px) {
+      .contact-form-card { padding: 1.5rem; }
+    }
+
+    .inquiry-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .inquiry-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-full);
+      padding: 0.4rem 0.85rem;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .inquiry-chip:hover, .inquiry-chip.active {
+      background: rgba(0, 240, 255, 0.14);
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+    }
+
+    .form-grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 640px) {
+      .form-grid-2col { grid-template-columns: 1fr; gap: 0; }
+    }
+
+    .fuel-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+    .fuel-form-label {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .fuel-form-input, .fuel-form-textarea {
+      background: rgba(8, 10, 15, 0.9);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1.15rem;
+      color: #ffffff;
+      font-family: var(--font-main);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .fuel-form-input:focus, .fuel-form-textarea:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.28);
+    }
+
+    /* FOOTER */
+    .fuel-footer {
+      border-top: 1px solid var(--border-line);
+      padding: 2.5rem 0 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* TOAST */
+    .fuel-toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #ffffff;
+      color: #000000;
+      padding: 0.75rem 1.35rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+    .fuel-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* CMD+K COMMAND PALETTE MODAL */
+    .cmdk-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(12px);
+      z-index: 10000;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 15vh;
+    }
+    .cmdk-backdrop.active { display: flex; }
+    .cmdk-modal {
+      width: 90%;
+      max-width: 580px;
+      background: #090c13;
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      border-radius: var(--radius-md);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 240, 255, 0.15);
+      overflow: hidden;
+    }
+    .cmdk-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-line);
+      background: #0d1018;
+    }
+    .cmdk-search-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 1rem;
+      width: 100%;
+      font-family: var(--font-main);
+    }
+    .cmdk-list {
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 0.5rem;
+      list-style: none;
+    }
+    .cmdk-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      color: #d4d4d8;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: all 0.15s ease;
+    }
+    .cmdk-item:hover, .cmdk-item.selected {
+      background: rgba(0, 240, 255, 0.12);
+      color: #ffffff;
+    }
+
+    /* LIGHTBOX MODAL */
+    .fuel-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .fuel-lightbox.active { display: flex; }
+    .fuel-lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-line);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- WebGL Liquid Gradient Background -->
+  <div id="webgl-bg"></div>
+
+  <!-- Ambient Cursor Spotlight -->
+  <div id="ambient-spotlight"></div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Custom Cursor & Glow Follower -->
+  <div class="custom-cursor" id="custom-cursor"></div>
+  <div class="custom-cursor-follower" id="custom-cursor-follower"></div>
+
+  <!-- Film Grain Texture -->
+  <div class="film-grain"></div>
+
+  <!-- Main Container -->
+  <div class="fuel-wrapper">
+
+    <!-- Top Navigation Header — Floating Glass Dock UX -->
+    <header class="fuel-header">
+      <a href="#hero" class="fuel-brand-group">
+        <div class="fuel-avatar-frame">
+          <img src="assets/chitra_profile.jpg" alt="Chitra Ameta" />
+        </div>
+        <div>
+          <div class="fuel-brand-title">
+            <span class="scramble-hover" data-text="Chitra Ameta">Chitra Ameta</span>
+          </div>
+          <div class="fuel-brand-role">
+            <span class="vibe-dot-inline"></span>
+            <span>AI Backend Developer</span>
+          </div>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="fuel-nav-list">
+          <li><a href="#hero" class="fuel-nav-item"><span class="fuel-nav-num">01</span><span class="scramble-hover" data-text="Home">Home</span></a></li>
+          <li><a href="#portfolio" class="fuel-nav-item"><span class="fuel-nav-num">02</span><span class="scramble-hover" data-text="Portfolio">Portfolio</span></a></li>
+          <li><a href="#architecture" class="fuel-nav-item"><span class="fuel-nav-num">03</span><span class="scramble-hover" data-text="Architecture">Architecture</span></a></li>
+          <li><a href="#capabilities" class="fuel-nav-item"><span class="fuel-nav-num">04</span><span class="scramble-hover" data-text="Capabilities">Capabilities</span></a></li>
+          <li><a href="#contact" class="fuel-nav-item"><span class="fuel-nav-num">05</span><span class="scramble-hover" data-text="Contact">Contact</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions-group">
+        <!-- Cmd+K Command Palette Trigger Button -->
+        <button onclick="toggleCmdk(true)" class="cmdk-badge-trigger" title="Open Command Palette (Cmd+K)">
+          <i data-lucide="search" style="width: 12px; height: 12px;"></i>
+          <span>⌘K</span>
+        </button>
+
+        <a href="#contact" class="magnetic-btn fuel-cta-btn">
+          <span>Get In Touch</span>
+          <i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i>
+        </a>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="fuel-hero-section">
+      <div>
+        <!-- Attention Spotlight Badge for Job Title -->
+        <div class="job-title-spotlight-badge">
+          <i data-lucide="cpu" style="width: 14px; height: 14px; color: var(--accent-cyan);"></i>
+          <span class="job-title-highlight">AI BACKEND DEVELOPER</span>
+          <span class="job-status-dot"></span>
+        </div>
+
+        <h1 class="fuel-hero-title">
+          Architecting <span class="gradient-text">Production LLM Engines</span> & Secure Microservices”
+        </h1>
+
+        <p class="fuel-hero-sub">
+          Specializing in async Python, FastAPI microservices, 5-layer AST SQL guardrails, RAG semantic search pipelines, and polyglot databases backed by <strong>124+ automated pytest test cases</strong>.
+        </p>
+
+        <!-- Hero Actions -->
+        <div class="fuel-hero-actions">
+          <a href="#portfolio" class="magnetic-btn fuel-cta-btn">
+            <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+            <span>Explore Projects</span>
+            <i data-lucide="arrow-down-right" style="width: 14px; height: 14px;"></i>
+          </a>
+
+          <a href="#contact" class="magnetic-btn fuel-btn-outline">
+            <i data-lucide="mail" style="width: 14px; height: 14px; color: var(--accent-cyan);"></i>
+            <span>Get In Touch</span>
+          </a>
+
+          <a href="https://github.com/ChitraAmeta10" target="_blank" rel="noopener noreferrer" class="magnetic-btn fuel-btn-outline">
+            <i data-lucide="github" style="width: 14px; height: 14px;"></i>
+            <span>GitHub ↗</span>
+          </a>
+
+          <a href="https://linkedin.com/in/chitra-ameta" target="_blank" rel="noopener noreferrer" class="magnetic-btn fuel-btn-outline">
+            <i data-lucide="linkedin" style="width: 14px; height: 14px; color: var(--accent-cyan);"></i>
+            <span>LinkedIn ↗</span>
+          </a>
+        </div>
+
+        <div class="fuel-metrics-grid">
+          <div class="fuel-metric-cell">
+            <span class="fuel-metric-value"><span class="counter" data-target="124">124</span>+</span>
+            <span class="fuel-metric-desc">Automated Pytests</span>
+          </div>
+          <div class="fuel-metric-cell">
+            <span class="fuel-metric-value">5-Layer</span>
+            <span class="fuel-metric-desc">SQL Guardrails</span>
+          </div>
+          <div class="fuel-metric-cell">
+            <span class="fuel-metric-value"><span class="counter" data-target="20">20</span>x</span>
+            <span class="fuel-metric-desc">Batched LLM Speed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Tilt Portrait Card -->
+      <div class="tilt-wrapper">
+        <div class="fuel-portrait-card spotlight-card" id="hero-tilt-card">
+          <div class="glint-overlay"></div>
+          <div class="floating-vibe-badge">
+            <i data-lucide="terminal" style="width: 13px; height: 13px; color: var(--accent-cyan);"></i>
+            <span>FastAPI & RAG Systems</span>
+          </div>
+
+          <div class="fuel-portrait-img-wrap">
+            <img src="assets/chitra_profile.jpg" alt="Chitra Ameta - AI Backend Developer" />
+          </div>
+
+          <div class="fuel-portrait-footer">
+            <div>
+              <div style="font-weight: 800; font-size: 0.95rem; letter-spacing: -0.01em;">Chitra Ameta</div>
+              <div style="font-size: 0.72rem; color: var(--accent-cyan); font-family: var(--font-mono); font-weight: 600;">AI BACKEND DEVELOPER</div>
+            </div>
+
+            <div class="fuel-status-pulse">
+              <span class="pulse-dot"></span>
+              <span>Available Worldwide</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section id="portfolio" class="fuel-section">
+      <div class="fuel-section-header">
+        <div>
+          <div class="fuel-tag-badge">
+            <span class="num">(02)</span>
+            <span class="scramble-hover" data-text="(Portfolio)">(Portfolio)</span>
+          </div>
+          <h2 class="fuel-section-title">Production Systems”</h2>
+        </div>
+
+        <p class="fuel-section-desc">
+          A curated collection of structured backend systems, guardrailed LLM pipelines, and deployed full-stack products.
+        </p>
+      </div>
+
+      <div class="fuel-projects-list">
+
+        <!-- Project 1: FinSight -->
+        <div class="fuel-project-card spotlight-card">
+          <div class="glint-overlay"></div>
+          <div class="fuel-project-media">
+            <div class="fuel-tab-strip">
+              <button class="fuel-tab-btn active" onclick="switchProjView('finsight', 'main', this)">
+                <i data-lucide="sparkles" style="width: 13px; height: 13px;"></i> AI Architecture
+              </button>
+              <button class="fuel-tab-btn" onclick="switchProjView('finsight', 'dash', this)">
+                <i data-lucide="layout-dashboard" style="width: 13px; height: 13px;"></i> Dashboard
+              </button>
+              <button class="fuel-tab-btn" onclick="switchProjView('finsight', 'dark', this)">
+                <i data-lucide="moon" style="width: 13px; height: 13px;"></i> Dark Mode
+              </button>
+              <button class="fuel-tab-btn" onclick="switchProjView('finsight', 'askai', this)">
+                <i data-lucide="bot" style="width: 13px; height: 13px;"></i> "Ask AI" SQL
+              </button>
+            </div>
+
+            <div class="fuel-img-container" onclick="openLightbox('finsight-img')">
+              <img id="finsight-img" src="assets/project-finance-ai.jpg" alt="FinSight AI Financial Platform" />
+            </div>
+          </div>
+
+          <div class="fuel-project-body">
+            <div>
+              <div class="fuel-project-index">(01) / TEXT-TO-SQL & AGENTIC FINANCE</div>
+              <h3 class="fuel-project-heading">FinSight — Personal Finance AI Tracker</h3>
+              <p class="fuel-project-summary">
+                High-security AI personal finance tracker with hybrid keyword-rule + confidence-gated LLM categorization and validated text-to-SQL queries.
+              </p>
+
+              <ul class="fuel-feature-list">
+                <li>
+                  <i data-lucide="check-circle-2"></i>
+                  <span><strong>Confidence-Gated Fallback:</strong> 80+ keyword rules + batched 20x LLM with immutable audit tables.</span>
+                </li>
+                <li>
+                  <i data-lucide="check-circle-2"></i>
+                  <span><strong>5-Layer SQL Defense:</strong> Strict AST parsing, allowlisting, tenant isolation, and memory row caps.</span>
+                </li>
+                <li>
+                  <i data-lucide="check-circle-2"></i>
+                  <span><strong>Pytest Suite:</strong> 78 automated unit and integration tests for zero runtime leaks.</span>
+                </li>
+              </ul>
+
+              <div class="fuel-tags-row">
+                <span class="fuel-tag-item">FastAPI</span>
+                <span class="fuel-tag-item">SQLAlchemy 2.0</span>
+                <span class="fuel-tag-item">PostgreSQL</span>
+                <span class="fuel-tag-item">MongoDB</span>
+                <span class="fuel-tag-item">React / TS</span>
+                <span class="fuel-tag-item">78 Pytests</span>
+              </div>
+            </div>
+
+            <div class="fuel-action-links">
+              <a href="https://personal-finance-ai-tracker.vercel.app" target="_blank" rel="noopener noreferrer" class="magnetic-btn fuel-cta-btn">
+                <span>Live Preview</span>
+                <i data-lucide="external-link" style="width: 14px; height: 14px;"></i>
+              </a>
+              <a href="https://github.com/ChitraAmeta10/Personal-Finance-AI-Tracker" target="_blank" rel="noopener noreferrer" class="magnetic-btn fuel-btn-outline">
+                <i data-lucide="github" style="width: 14px; height: 14px;"></i>
+                <span>Repository</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: Resume Screener -->
+        <div class="fuel-project-card reverse spotlight-card">
+          <div class="glint-overlay"></div>
+          <div class="fuel-project-media">
+            <div class="fuel-tab-strip">
+              <button class="fuel-tab-btn active" onclick="switchProjView('screener', 'main', this)">
+                <i data-lucide="sparkles" style="width: 13px; height: 13px;"></i> Candidate Matcher
+              </button>
+              <button class="fuel-tab-btn" onclick="switchProjView('screener', 'ranking', this)">
+                <i data-lucide="sliders" style="width: 13px; height: 13px;"></i> Ranking Matrix
+              </button>
+              <button class="fuel-tab-btn" onclick="switchProjView('screener', 'accuracy', this)">
+                <i data-lucide="gauge" style="width: 13px; height: 13px;"></i> Accuracy
+              </button>
+              <button class="fuel-tab-btn" onclick="switchProjView('screener', 'tests', this)">
+                <i data-lucide="check-check" style="width: 13px; height: 13px;"></i> 46 Tests
+              </button>
+            </div>
+
+            <div class="fuel-img-container" onclick="openLightbox('screener-img')">
+              <img id="screener-img" src="assets/project-resume-ai.jpg" alt="Resume Screener Hybrid AI" />
+            </div>
+          </div>
+
+          <div class="fuel-project-body">
+            <div>
+              <div class="fuel-project-index">(02) / RAG & HYBRID RECRUITMENT LLM</div>
+              <h3 class="fuel-project-heading">Resume Screener — Hybrid AI Pipeline</h3>
+              <p class="fuel-project-summary">
+                High-throughput candidate parsing backend featuring schema-validation retry loops and hybrid ranking combining vector cosine similarity with LLM qualitative assessment.
+              </p>
+
+              <ul class="fuel-feature-list">
+                <li>
+                  <i data-lucide="check-circle-2"></i>
+                  <span><strong>Schema-Validation Retry:</strong> Pydantic structured output loop with automated JSON repair.</span>
+                </li>
+                <li>
+                  <i data-lucide="check-circle-2"></i>
+                  <span><strong>Polyglot DB Architecture:</strong> PostgreSQL auth + MongoDB resume documents + Redis cache.</span>
+                </li>
+                <li>
+                  <i data-lucide="check-circle-2"></i>
+                  <span><strong>46 Unit & Integration Tests:</strong> Covered across parsers, auth guards, and ranking endpoints.</span>
+                </li>
+              </ul>
+
+              <div class="fuel-tags-row">
+                <span class="fuel-tag-item">FastAPI</span>
+                <span class="fuel-tag-item">PostgreSQL</span>
+                <span class="fuel-tag-item">MongoDB</span>
+                <span class="fuel-tag-item">Redis</span>
+                <span class="fuel-tag-item">React / TS</span>
+                <span class="fuel-tag-item">46 Pytests</span>
+              </div>
+            </div>
+
+            <div class="fuel-action-links">
+              <a href="https://resume-screener-1ugv.vercel.app" target="_blank" rel="noopener noreferrer" class="magnetic-btn fuel-cta-btn">
+                <span>Live Preview</span>
+                <i data-lucide="external-link" style="width: 14px; height: 14px;"></i>
+              </a>
+              <a href="https://github.com/ChitraAmeta10/Resume-Screener" target="_blank" rel="noopener noreferrer" class="magnetic-btn fuel-btn-outline">
+                <i data-lucide="github" style="width: 14px; height: 14px;"></i>
+                <span>Repository</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE & SECURITY + INTERACTIVE NODE GRAPH & BENCHMARK SANDBOX -->
+    <section id="architecture" class="fuel-section">
+      <div class="fuel-section-header">
+        <div>
+          <div class="fuel-tag-badge">
+            <span class="num">(03)</span>
+            <span class="scramble-hover" data-text="(Architecture & Security)">(Architecture & Security)</span>
+          </div>
+          <h2 class="fuel-section-title">5-Layer SQL Defense & Systems”</h2>
+        </div>
+
+        <p class="fuel-section-desc">
+          Click any pipeline node to inspect live data packets, validation ASTs, and automated safety policies.
+        </p>
+      </div>
+
+      <!-- Interactive Microservices Node Flow Graph -->
+      <div class="arch-graph-box spotlight-card">
+        <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-cyan); margin-bottom: 1rem; font-weight: 700;">
+          LIVE DATA PACKET FLOW (CLICK ANY NODE TO INSPECT):
+        </div>
+
+        <div class="arch-nodes-flow">
+          <div class="arch-node-item active" onclick="selectArchNode('gateway', this)">
+            <i data-lucide="router" style="width: 20px; height: 20px; color: var(--accent-cyan);"></i>
+            <div class="arch-node-title">1. FastAPI Gateway</div>
+            <div class="arch-node-sub">Async I/O Routing</div>
+          </div>
+
+          <div class="arch-node-item" onclick="selectArchNode('pydantic', this)">
+            <i data-lucide="shield" style="width: 20px; height: 20px; color: var(--accent-green);"></i>
+            <div class="arch-node-title">2. Pydantic Guard</div>
+            <div class="arch-node-sub">Schema Extraction</div>
+          </div>
+
+          <div class="arch-node-item" onclick="selectArchNode('ast', this)">
+            <i data-lucide="file-code-2" style="width: 20px; height: 20px; color: var(--accent-purple);"></i>
+            <div class="arch-node-title">3. AST SQL Engine</div>
+            <div class="arch-node-sub">SQLGlot Rewrite</div>
+          </div>
+
+          <div class="arch-node-item" onclick="selectArchNode('db', this)">
+            <i data-lucide="database" style="width: 20px; height: 20px; color: var(--accent-pink);"></i>
+            <div class="arch-node-title">4. Polyglot DBs</div>
+            <div class="arch-node-sub">Postgres · Mongo · Redis</div>
+          </div>
+
+          <div class="arch-node-item" onclick="selectArchNode('llm', this)">
+            <i data-lucide="cpu" style="width: 20px; height: 20px; color: var(--accent-yellow);"></i>
+            <div class="arch-node-title">5. LLM Cluster</div>
+            <div class="arch-node-sub">Gemini · OpenAI · Watsonx</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fuel-process-grid">
+        <div class="fuel-step-card spotlight-card active" onclick="activateFuelStep(1, this)">
+          <div class="fuel-step-num">001</div>
+          <div class="fuel-step-name">AST Parsing</div>
+          <div class="fuel-step-desc">SQLGlot AST validation ensures valid syntax.</div>
+        </div>
+
+        <div class="fuel-step-card spotlight-card" onclick="activateFuelStep(2, this)">
+          <div class="fuel-step-num">002</div>
+          <div class="fuel-step-name">Allowlist Filter</div>
+          <div class="fuel-step-desc">Strictly rejects DROP, DELETE, ALTER, UNION.</div>
+        </div>
+
+        <div class="fuel-step-card spotlight-card" onclick="activateFuelStep(3, this)">
+          <div class="fuel-step-num">003</div>
+          <div class="fuel-step-name">Tenant Rewriter</div>
+          <div class="fuel-step-desc">Injects user_id = :current_user scope.</div>
+        </div>
+
+        <div class="fuel-step-card spotlight-card" onclick="activateFuelStep(4, this)">
+          <div class="fuel-step-num">004</div>
+          <div class="fuel-step-name">Row Caps</div>
+          <div class="fuel-step-desc">Forces LIMIT 100 on unbounded queries.</div>
+        </div>
+
+        <div class="fuel-step-card spotlight-card" onclick="activateFuelStep(5, this)">
+          <div class="fuel-step-num">005</div>
+          <div class="fuel-step-name">Audit Hash</div>
+          <div class="fuel-step-desc">Logs latency, query hash, and model metadata.</div>
+        </div>
+      </div>
+
+      <div class="fuel-code-viewport spotlight-card">
+        <pre><code id="fuel-code-view">// LAYER 1: SQLGlot AST Parsing & Validation
+from sqlglot import parse_one, exp
+
+def validate_ast_syntax(sql_query: str) -> exp.Expression:
+    """Verifies that generated query parses into valid SQL AST without syntax anomalies."""
+    try:
+        ast = parse_one(sql_query, read="postgres")
+        return ast
+    except Exception as e:
+        raise SecurityValidationError(f"Invalid SQL AST syntax: {e}")</code></pre>
+      </div>
+
+      <!-- Live Throughput & Concurrency Benchmark Sandbox -->
+      <div class="benchmark-box spotlight-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <div>
+            <div style="font-size: 1.15rem; font-weight: 800; color: #ffffff;">⚡ Live Concurrency & Latency Benchmark Sandbox</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-mono);">Simulate asynchronous backend load across worker processes</div>
+          </div>
+          <div class="fuel-tag-item" style="color: var(--accent-green); border-color: rgba(16,185,129,0.3);">
+            ● UVICORN WORKERS ONLINE
+          </div>
+        </div>
+
+        <div class="benchmark-slider-row">
+          <label style="font-family: var(--font-mono); font-size: 0.82rem; color: #ffffff; white-space:nowrap;">
+            Simulated Load: <strong id="bench-load-label" style="color:var(--accent-cyan)">250 Req/Sec</strong>
+          </label>
+          <input type="range" min="20" max="1000" step="10" value="250" class="bench-slider" oninput="updateBenchmark(this.value)" />
+        </div>
+
+        <div class="benchmark-gauges">
+          <div class="bench-gauge-card">
+            <div style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono); text-transform:uppercase;">Batched LLM Speed</div>
+            <div class="bench-gauge-val" id="gauge-batched" style="color: var(--accent-cyan);">20.4x</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted);">vs serial single queries</div>
+          </div>
+
+          <div class="bench-gauge-card">
+            <div style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono); text-transform:uppercase;">AST Guard Overhead</div>
+            <div class="bench-gauge-val" id="gauge-ast" style="color: var(--accent-green);">1.1 ms</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted);">Zero runtime bottleneck</div>
+          </div>
+
+          <div class="bench-gauge-card">
+            <div style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono); text-transform:uppercase;">Memory Utilization</div>
+            <div class="bench-gauge-val" id="gauge-mem" style="color: var(--accent-purple);">42 MB</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted);">Capped with connection pool</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES BENTO (CLEAN SENIOR TAGS WITHOUT ARBITRARY PERCENTAGES) -->
+    <section id="capabilities" class="fuel-section">
+      <div class="fuel-section-header">
+        <div>
+          <div class="fuel-tag-badge">
+            <span class="num">(04)</span>
+            <span class="scramble-hover" data-text="(Capabilities & Stack)">(Capabilities & Stack)</span>
+          </div>
+          <h2 class="fuel-section-title">Technical Mastery”</h2>
+        </div>
+
+        <p class="fuel-section-desc">
+          Specialized in generative AI engineering, resilient microservices, polyglot databases, and type-safe frontends.
+        </p>
+      </div>
+
+      <div class="fuel-bento-grid">
+        <div class="fuel-bento-box spotlight-card">
+          <div class="glint-overlay"></div>
+          <div>
+            <div class="fuel-bento-icon"><i data-lucide="sparkles"></i></div>
+            <h3 class="fuel-bento-title">LLM APIs & Prompting</h3>
+            <p class="fuel-bento-text">OpenAI, Gemini, Claude, and IBM watsonx with structured Pydantic extraction, few-shot prompting, and schema repair.</p>
+          </div>
+          <div class="fuel-bento-stat">
+            <span>DISCIPLINE</span>
+            <span>PRODUCTION LLM</span>
+          </div>
+        </div>
+
+        <div class="fuel-bento-box spotlight-card">
+          <div class="glint-overlay"></div>
+          <div>
+            <div class="fuel-bento-icon"><i data-lucide="layers"></i></div>
+            <h3 class="fuel-bento-title">RAG & Hybrid Ranking</h3>
+            <p class="fuel-bento-text">Vector embeddings + keyword rules + qualitative LLM scoring for high-accuracy candidate and transaction matching.</p>
+          </div>
+          <div class="fuel-bento-stat">
+            <span>ARCHITECTURE</span>
+            <span>HYBRID SEARCH</span>
+          </div>
+        </div>
+
+        <div class="fuel-bento-box spotlight-card">
+          <div class="glint-overlay"></div>
+          <div>
+            <div class="fuel-bento-icon"><i data-lucide="zap"></i></div>
+            <h3 class="fuel-bento-title">FastAPI & Async Python</h3>
+            <p class="fuel-bento-text">High-concurrency RESTful microservices, Pydantic validation, dependency injection, Uvicorn workers, and modular design.</p>
+          </div>
+          <div class="fuel-bento-stat">
+            <span>THROUGHPUT</span>
+            <span>HIGH CONCURRENCY</span>
+          </div>
+        </div>
+
+        <div class="fuel-bento-box spotlight-card">
+          <div class="glint-overlay"></div>
+          <div>
+            <div class="fuel-bento-icon"><i data-lucide="database"></i></div>
+            <h3 class="fuel-bento-title">PostgreSQL, Mongo, Redis</h3>
+            <p class="fuel-bento-text">Relational models in PostgreSQL, unstructured documents in MongoDB, and low-latency cache in Redis.</p>
+          </div>
+          <div class="fuel-bento-stat">
+            <span>PERSISTENCE</span>
+            <span>POLYGLOT CLUSTER</span>
+          </div>
+        </div>
+
+        <div class="fuel-bento-box spotlight-card">
+          <div class="glint-overlay"></div>
+          <div>
+            <div class="fuel-bento-icon"><i data-lucide="shield-check"></i></div>
+            <h3 class="fuel-bento-title">JWT Auth & RBAC</h3>
+            <p class="fuel-bento-text">Cryptographic token validation, role-based route guards, secure password hashing, and CORS security hardening.</p>
+          </div>
+          <div class="fuel-bento-stat">
+            <span>SECURITY</span>
+            <span>DEFENSE-IN-DEPTH</span>
+          </div>
+        </div>
+
+        <div class="fuel-bento-box spotlight-card">
+          <div class="glint-overlay"></div>
+          <div>
+            <div class="fuel-bento-icon"><i data-lucide="check-check"></i></div>
+            <h3 class="fuel-bento-title">Pytest Automation</h3>
+            <p class="fuel-bento-text">124+ automated test cases with mocked external LLM providers and complete coverage across backend services.</p>
+          </div>
+          <div class="fuel-bento-stat">
+            <span>COVERAGE</span>
+            <span>124+ TEST CASES</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTERED EXECUTIVE CONTACT SECTION -->
+    <section id="contact" class="fuel-contact-centered">
+      <div class="fuel-tag-badge">
+        <span class="num">(05)</span>
+        <span class="scramble-hover" data-text="(Initiate Collaboration)">(Initiate Collaboration)</span>
+      </div>
+
+      <div style="display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-green); background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.25); border-radius: var(--radius-full); padding: 0.3rem 0.85rem; margin-bottom: 1.25rem;">
+        <span class="pulse-dot"></span>
+        <span>OPEN FOR FULL-TIME AI BACKEND ROLES & CONTRACTS</span>
+      </div>
+
+      <h2 class="fuel-contact-big-title">
+        Let’s build something <span class="gradient-text">extraordinary”</span>
+      </h2>
+
+      <p class="fuel-contact-sub">
+        Available for full-time AI Backend Engineer roles, production LLM & RAG microservices, and high-impact engineering contracts.
+      </p>
+
+      <!-- Direct One-Click Copy Email Pill -->
+      <div onclick="copyEmail(event)" class="direct-email-pill magnetic-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-cyan);">
+          <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+        <span>ametachitra10@gmail.com</span>
+        <span style="font-size: 0.72rem; color: var(--accent-cyan); font-family: var(--font-mono); font-weight: 600;">Click to Copy 📋</span>
+      </div>
+
+      <!-- Centered Dispatch Form Card -->
+      <form onsubmit="handleDispatchSend(event)" class="contact-form-card spotlight-card">
+        <div class="glint-overlay"></div>
+
+        <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.75rem;">
+          SELECT INQUIRY FOCUS:
+        </div>
+
+        <div class="inquiry-chips-wrap">
+          <button type="button" class="inquiry-chip active" onclick="selectInquiry(this, 'Full-Time AI Backend Role')">💼 Full-Time Hire</button>
+          <button type="button" class="inquiry-chip" onclick="selectInquiry(this, 'LLM & RAG Semantic Pipeline')">⚡ LLM / RAG Pipeline</button>
+          <button type="button" class="inquiry-chip" onclick="selectInquiry(this, 'Text-to-SQL & FastAPI Microservices')">🛡️ SQL Guardrails</button>
+          <button type="button" class="inquiry-chip" onclick="selectInquiry(this, 'Technical Advisory & Consulting')">🤝 Advisory / Contract</button>
+        </div>
+
+        <div class="form-grid-2col">
+          <div class="fuel-form-group">
+            <label class="fuel-form-label">YOUR NAME / ORGANIZATION</label>
+            <input type="text" id="f-name" class="fuel-form-input" placeholder="e.g. Alex (Engineering Director)" required />
+          </div>
+
+          <div class="fuel-form-group">
+            <label class="fuel-form-label">YOUR EMAIL</label>
+            <input type="email" id="f-email" class="fuel-form-input" placeholder="alex@company.com" required />
+          </div>
+        </div>
+
+        <div class="fuel-form-group">
+          <label class="fuel-form-label">PROJECT / ROLE SPECIFICATIONS</label>
+          <textarea id="f-msg" rows="4" class="fuel-form-textarea" placeholder="Tell me about your technical requirements, timeline, and tech stack..." required></textarea>
+        </div>
+
+        <button type="submit" class="magnetic-btn fuel-cta-btn" style="width: 100%; padding: 0.95rem; font-size: 0.95rem; font-weight: 800;">
+          <span>Send Priority Message</span>
+          <i data-lucide="send" style="width: 15px; height: 15px;"></i>
+        </button>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="fuel-footer">
+      <div>© 2026 Chitra Ameta · AI Backend Developer</div>
+      <div>github.com/ChitraAmeta10</div>
+      <div>Available Remote Worldwide</div>
+    </footer>
+
+  </div>
+
+  <!-- Cmd+K Command Palette Modal -->
+  <div id="cmdk-modal" class="cmdk-backdrop" onclick="if(event.target === this) toggleCmdk(false)">
+    <div class="cmdk-modal">
+      <div class="cmdk-search-bar">
+        <i data-lucide="search" style="width: 18px; height: 18px; color: var(--accent-cyan);"></i>
+        <input type="text" id="cmdk-input" class="cmdk-search-input" placeholder="Type a command or jump to section..." oninput="filterCmdk(this.value)" />
+        <span style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono);">ESC</span>
+      </div>
+      <ul class="cmdk-list" id="cmdk-list">
+        <li class="cmdk-item" onclick="navigateCmdk('#portfolio')">
+          <span>🚀 Jump to Production Systems</span>
+          <span style="font-size: 0.7rem; color: var(--accent-cyan); font-family: var(--font-mono);">02 Portfolio</span>
+        </li>
+        <li class="cmdk-item" onclick="navigateCmdk('#architecture')">
+          <span>🛡️ Inspect 5-Layer SQL Defense & Architecture</span>
+          <span style="font-size: 0.7rem; color: var(--accent-cyan); font-family: var(--font-mono);">03 Architecture</span>
+        </li>
+        <li class="cmdk-item" onclick="navigateCmdk('#capabilities')">
+          <span>🧠 View Technical Stack & Bento</span>
+          <span style="font-size: 0.7rem; color: var(--accent-cyan); font-family: var(--font-mono);">04 Capabilities</span>
+        </li>
+        <li class="cmdk-item" onclick="navigateCmdk('#contact')">
+          <span>✉️ Get in Touch / Contact</span>
+          <span style="font-size: 0.7rem; color: var(--accent-cyan); font-family: var(--font-mono);">05 Contact</span>
+        </li>
+        <li class="cmdk-item" onclick="copyEmail(event); toggleCmdk(false);">
+          <span>📋 Copy Email to Clipboard</span>
+          <span style="font-size: 0.7rem; color: var(--accent-cyan); font-family: var(--font-mono);">Email</span>
+        </li>
+        <li class="cmdk-item" onclick="window.open('https://github.com/ChitraAmeta10', '_blank'); toggleCmdk(false);">
+          <span>🐙 Visit GitHub Profile</span>
+          <span style="font-size: 0.7rem; color: var(--accent-cyan); font-family: var(--font-mono);">External</span>
+        </li>
+        <li class="cmdk-item" onclick="window.open('https://linkedin.com/in/chitra-ameta', '_blank'); toggleCmdk(false);">
+          <span>💼 Open LinkedIn Network</span>
+          <span style="font-size: 0.7rem; color: var(--accent-cyan); font-family: var(--font-mono);">External</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="fuel-toast-el" class="fuel-toast">
+    <i data-lucide="check" style="width: 16px; height: 16px;"></i>
+    <span id="fuel-toast-text">Copied!</span>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="fuel-lightbox-modal" class="fuel-lightbox" onclick="this.classList.remove('active')">
+    <img id="fuel-lightbox-img" src="" alt="Enlarged Preview" />
+  </div>
+
+  <!-- JAVASCRIPT: WEBGL, BENCHMARK, SPOTLIGHTS, SCRAMBLE, COMMAND PALETTE -->
+  <script>
+    lucide.createIcons();
+
+    /* ==========================================================================
+       1. CMD+K COMMAND PALETTE
+       ========================================================================== */
+    function toggleCmdk(show) {
+      const modal = document.getElementById('cmdk-modal');
+      const input = document.getElementById('cmdk-input');
+      if (show) {
+        modal.classList.add('active');
+        input.value = '';
+        filterCmdk('');
+        setTimeout(() => input.focus(), 50);
+      } else {
+        modal.classList.remove('active');
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleCmdk(true);
+      }
+      if (e.key === 'Escape') {
+        toggleCmdk(false);
+      }
+    });
+
+    function filterCmdk(query) {
+      const q = query.toLowerCase();
+      document.querySelectorAll('#cmdk-list .cmdk-item').forEach(item => {
+        const text = item.innerText.toLowerCase();
+        item.style.display = text.includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    function navigateCmdk(targetId) {
+      toggleCmdk(false);
+      const el = document.querySelector(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    /* ==========================================================================
+       2. WEBGL LIQUID GRADIENT SHADER BACKGROUND (THREE.JS)
+       ========================================================================== */
+    (function initWebGLBg() {
+      const container = document.getElementById('webgl-bg');
+      if (!container) return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 5;
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      const geometry = new THREE.PlaneGeometry(12, 12, 48, 48);
+      const material = new THREE.MeshBasicMaterial({
+        color: 0x00f0ff,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.05
+      });
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.rotation.x = -0.5;
+      scene.add(mesh);
+
+      let mouseX = 0, mouseY = 0;
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 0.5;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 0.5;
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      let clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const elapsedTime = clock.getElapsedTime();
+
+        const positionAttribute = geometry.attributes.position;
+        for (let i = 0; i < positionAttribute.count; i++) {
+          const x = positionAttribute.getX(i);
+          const y = positionAttribute.getY(i);
+          const z = Math.sin(x * 1.5 + elapsedTime * 1.2) * 0.25 + Math.cos(y * 1.5 + elapsedTime * 1.2) * 0.25;
+          positionAttribute.setZ(i, z);
+        }
+        positionAttribute.needsUpdate = true;
+
+        mesh.rotation.z = elapsedTime * 0.03;
+        mesh.position.x += (mouseX - mesh.position.x) * 0.04;
+        mesh.position.y += (-mouseY - mesh.position.y) * 0.04;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    })();
+
+    /* ==========================================================================
+       3. MAGNETIC BUTTONS
+       ========================================================================== */
+    document.querySelectorAll('.magnetic-btn').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        if (typeof gsap !== 'undefined') {
+          gsap.to(btn, {
+            x: x * 0.25,
+            y: y * 0.25,
+            duration: 0.3,
+            ease: "power2.out"
+          });
+        }
+      });
+
+      btn.addEventListener('mouseleave', () => {
+        if (typeof gsap !== 'undefined') {
+          gsap.to(btn, {
+            x: 0,
+            y: 0,
+            duration: 0.5,
+            ease: "elastic.out(1, 0.4)"
+          });
+        }
+      });
+    });
+
+    /* ==========================================================================
+       4. AMBIENT CURSOR SPOTLIGHT & FLUID CURSOR
+       ========================================================================== */
+    const spotlight = document.getElementById('ambient-spotlight');
+    const cursor = document.getElementById('custom-cursor');
+    const follower = document.getElementById('custom-cursor-follower');
+    let posX = 0, posY = 0, mouseX = 0, mouseY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+
+      if (spotlight) {
+        spotlight.style.left = `${mouseX}px`;
+        spotlight.style.top = `${mouseY}px`;
+      }
+
+      if (cursor) {
+        cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+      }
+    });
+
+    function followCursor() {
+      posX += (mouseX - posX) * 0.16;
+      posY += (mouseY - posY) * 0.16;
+      if (follower) {
+        follower.style.transform = `translate3d(${posX}px, ${posY}px, 0)`;
+      }
+      requestAnimationFrame(followCursor);
+    }
+    followCursor();
+
+    document.querySelectorAll('a, button, input, textarea, .fuel-step-card, .fuel-bento-box, .arch-node-item').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        if (follower) {
+          follower.style.width = '55px';
+          follower.style.height = '55px';
+          follower.style.borderColor = 'var(--accent-cyan)';
+          follower.style.boxShadow = '0 0 15px rgba(0, 240, 255, 0.4)';
+        }
+      });
+      el.addEventListener('mouseleave', () => {
+        if (follower) {
+          follower.style.width = '36px';
+          follower.style.height = '36px';
+          follower.style.borderColor = 'rgba(0, 240, 255, 0.45)';
+          follower.style.boxShadow = 'none';
+        }
+      });
+    });
+
+    /* ==========================================================================
+       5. SCROLL PROGRESS BAR
+       ========================================================================== */
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('scroll-progress').style.width = scrolled + '%';
+    });
+
+    /* ==========================================================================
+       6. CYBERPUNK TEXT SCRAMBLE DECRYPT EFFECT
+       ========================================================================== */
+    const glyphs = 'ABCDEF0123456789!@#$%^&*<>[]{}';
+    document.querySelectorAll('.scramble-hover').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        const originalText = el.getAttribute('data-text') || el.innerText;
+        let iteration = 0;
+        clearInterval(el._interval);
+
+        el._interval = setInterval(() => {
+          el.innerText = originalText
+            .split('')
+            .map((char, index) => {
+              if (index < iteration) return originalText[index];
+              if (char === ' ') return ' ';
+              return glyphs[Math.floor(Math.random() * glyphs.length)];
+            })
+            .join('');
+
+          if (iteration >= originalText.length) {
+            clearInterval(el._interval);
+          }
+          iteration += 1 / 2;
+        }, 25);
+      });
+    });
+
+    /* ==========================================================================
+       7. 3D PERSPECTIVE TILT ON HERO PORTRAIT
+       ========================================================================== */
+    const tiltCard = document.getElementById('hero-tilt-card');
+    if (tiltCard) {
+      tiltCard.addEventListener('mousemove', (e) => {
+        const rect = tiltCard.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        tiltCard.style.transform = `rotateY(${x * 0.04}deg) rotateX(${-y * 0.04}deg) translateZ(12px)`;
+      });
+      tiltCard.addEventListener('mouseleave', () => {
+        tiltCard.style.transform = `rotateY(0deg) rotateX(0deg) translateZ(0px)`;
+      });
+    }
+
+    /* ==========================================================================
+       8. PROJECT TABS & IMAGES
+       ========================================================================== */
+    const fuelProjectImages = {
+      finsight: {
+        main: 'assets/project-finance-ai.jpg',
+        dash: 'assets/finsight-dash.png',
+        dark: 'assets/finsight-dark.png',
+        askai: 'assets/finsight-askai.png'
+      },
+      screener: {
+        main: 'assets/project-resume-ai.jpg',
+        ranking: 'assets/screener-ranking.png',
+        accuracy: 'assets/screener-accuracy.png',
+        tests: 'assets/screener-tests.png'
+      }
+    };
+
+    function switchProjView(proj, key, btn) {
+      btn.parentElement.querySelectorAll('.fuel-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const img = document.getElementById(`${proj}-img`);
+      if (img && fuelProjectImages[proj][key]) {
+        img.style.opacity = '0.3';
+        setTimeout(() => {
+          img.src = fuelProjectImages[proj][key];
+          img.style.opacity = '1';
+        }, 120);
+      }
+    }
+
+    /* ==========================================================================
+       9. INTERACTIVE ARCHITECTURE NODE INSPECTOR
+       ========================================================================== */
+    const archNodeSnippets = {
+      gateway: `// 1. FASTAPI MICROSERVICES GATEWAY (ASYNC I/O)
+from fastapi import FastAPI, Depends, Security
+from fastapi.middleware.cors import CORSMiddleware
+
+app = FastAPI(title="Production AI Backend Engine", version="2.4.0")
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True)
+
+@app.middleware("http")
+async def add_process_time_header(request: Request, call_next):
+    start = time.perf_counter()
+    response = await call_next(request)
+    response.headers["X-Process-Time"] = f"{(time.perf_counter() - start)*1000:.2f}ms"
+    return response`,
+
+      pydantic: `// 2. PYDANTIC V2 SCHEMA EXTRACTION & ERROR REPAIR
+from pydantic import BaseModel, Field, field_validator
+
+class CandidateAssessment(BaseModel):
+    candidate_id: str = Field(description="Unique candidate identifier")
+    skill_match_pct: float = Field(ge=0.0, le=100.0)
+    qualitative_summary: str = Field(min_length=20)
+    recommended_interview: bool
+
+    @field_validator("skill_match_pct")
+    def validate_score_range(cls, v):
+        return round(v, 2)`,
+
+      ast: `// 3. 5-LAYER AST SQL DEFENSE WITH SQLGLOT
+from sqlglot import parse_one, exp
+
+def rewrite_tenant_safe_query(raw_sql: str, user_id: str) -> str:
+    ast = parse_one(raw_sql, read="postgres")
+    if any(ast.find(node) for node in (exp.Drop, exp.Delete, exp.Alter)):
+        raise SecurityValidationError("DDL/DML mutations strictly rejected")
+    return ast.where(exp.column("user_id").eq(exp.Literal.string(user_id))).limit(100).sql("postgres")`,
+
+      db: `// 4. POLYGLOT DB PERSISTENCE (POSTGRES + MONGO + REDIS)
+# PostgreSQL for ACID Auth & Transactions
+postgres_engine = create_async_engine(settings.DATABASE_URL, pool_size=20, max_overflow=10)
+
+# Redis for Distributed Query Cache (TTL: 300s)
+redis_client = aioredis.from_url(settings.REDIS_URL, decode_responses=True)
+
+# MongoDB for Unstructured Vector Embeddings & PDF Blobs
+mongo_client = AsyncIOMotorClient(settings.MONGO_URL)`,
+
+      llm: `// 5. LLM CLUSTER (GEMINI · OPENAI · WATSONX BATCHING)
+async def batch_llm_inference(prompts: list[str]) -> list[dict]:
+    """Batched 20x concurrency throughput engine with automatic token budgeting."""
+    tasks = [client.chat.completions.create(model="gemini-1.5-pro", messages=[{"role": "user", "content": p}]) for p in prompts]
+    return await asyncio.gather(*tasks)`
+    };
+
+    function selectArchNode(nodeKey, btn) {
+      document.querySelectorAll('.arch-node-item').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('fuel-code-view').textContent = archNodeSnippets[nodeKey];
+    }
+
+    function activateFuelStep(stepNum, btn) {
+      document.querySelectorAll('.fuel-step-card').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      const stepMap = { 1: 'ast', 2: 'ast', 3: 'ast', 4: 'ast', 5: 'gateway' };
+      document.getElementById('fuel-code-view').textContent = archNodeSnippets[stepMap[stepNum] || 'ast'];
+    }
+
+    /* ==========================================================================
+       10. LIVE BENCHMARK SANDBOX LOGIC
+       ========================================================================== */
+    function updateBenchmark(val) {
+      document.getElementById('bench-load-label').textContent = `${val} Req/Sec`;
+      const num = parseInt(val);
+      const batchedSpeed = (18 + (num / 1000) * 4.5).toFixed(1);
+      const astOverhead = (0.8 + (num / 1000) * 0.7).toFixed(1);
+      const mem = Math.round(35 + (num / 1000) * 28);
+
+      document.getElementById('gauge-batched').textContent = `${batchedSpeed}x`;
+      document.getElementById('gauge-ast').textContent = `${astOverhead} ms`;
+      document.getElementById('gauge-mem').textContent = `${mem} MB`;
+    }
+
+    function selectInquiry(chipEl, topic) {
+      document.querySelectorAll('.inquiry-chip').forEach(c => c.classList.remove('active'));
+      chipEl.classList.add('active');
+      const msgArea = document.getElementById('f-msg');
+      if (msgArea) {
+        msgArea.value = `Hi Chitra,\n\nWe are looking for expertise in ${topic}.\n\nHere are some initial details regarding our project & timeline:\n- Scope:\n- Target Stack: Python / FastAPI / LLM\n- Timeline: Immediate / Q3 2026\n\nLooking forward to discussing!`;
+      }
+    }
+
+    /* ==========================================================================
+       11. TOAST & CONFETTI
+       ========================================================================== */
+    function showToast(msg) {
+      const toast = document.getElementById('fuel-toast-el');
+      document.getElementById('fuel-toast-text').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function copyEmail(e) {
+      if (e) e.preventDefault();
+      const email = 'ametachitra10@gmail.com';
+      navigator.clipboard.writeText(email).then(() => {
+        showToast('📋 Copied ametachitra10@gmail.com to clipboard!');
+        triggerConfetti();
+      }).catch(() => {
+        window.location.href = `mailto:${email}`;
+      });
+    }
+
+    function triggerConfetti() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 65,
+          spread: 60,
+          origin: { y: 0.7 },
+          colors: ['#ffffff', '#00f0ff', '#c084fc', '#10b981']
+        });
+      }
+    }
+
+    function handleDispatchSend(e) {
+      e.preventDefault();
+      const name = document.getElementById('f-name').value;
+      const email = document.getElementById('f-email').value;
+      const msg = document.getElementById('f-msg').value;
+
+      showToast('🚀 Opening email dispatch...');
+      triggerConfetti();
+
+      setTimeout(() => {
+        window.location.href = `mailto:ametachitra10@gmail.com?subject=Portfolio Inquiry - ${encodeURIComponent(name)}&body=${encodeURIComponent(msg + '\n\nFrom: ' + name + ' (' + email + ')')}`;
+      }, 500);
+    }
+
+    /* ==========================================================================
+       12. LIGHTBOX ZOOM
+       ========================================================================== */
+    function openLightbox(imgId) {
+      const img = document.getElementById(imgId);
+      if (img) {
+        document.getElementById('fuel-lightbox-img').src = img.src;
+        document.getElementById('fuel-lightbox-modal').classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
